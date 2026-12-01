@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+
+/* class based, so the theme switch can override the OS */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+}
+:root.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    @apply min-h-screen bg-slate-100 text-[13px] leading-relaxed text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-200;
+  }
+  h2 {
+    @apply text-sm text-slate-900 dark:text-white;
+  }
+  input[type='checkbox'],
+  input[type='radio'] {
+    @apply size-4 shrink-0 accent-indigo-600;
+  }
+  button,
+  summary,
+  select {
+    @apply cursor-pointer;
+  }
+  button:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-indigo-500;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900;
+  }
+  .input {
+    @apply w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 transition placeholder:text-slate-400 hover:border-slate-300 focus:border-indigo-500 focus:bg-white focus:ring-3 focus:ring-indigo-500/20 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:hover:border-slate-600 dark:focus:bg-slate-950;
+  }
+  .btn {
+    @apply rounded-xl border border-slate-200 bg-white px-3.5 py-2 font-medium transition hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800;
+  }
+  .btn-primary {
+    @apply rounded-xl bg-indigo-600 px-3.5 py-2 font-semibold text-white shadow-sm shadow-indigo-600/30 transition hover:bg-indigo-500;
+  }
+  .muted {
+    @apply text-slate-500 dark:text-slate-400;
+  }
+}
